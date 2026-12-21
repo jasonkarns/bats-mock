@@ -14,7 +14,7 @@
     "fixpack": "^4.0.0"
   },
   "files": [
-    "src/binstub.bash",
+    "src/binstub",
     "src/stub.bash"
   ],
   "homepage": "https://github.com/jasonkarns/bats-mock#readme",
