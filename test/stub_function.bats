@@ -1,12 +1,12 @@
 #!/usr/bin/env bats
 
 # this is a function used in stub return evaluation
-function my_test_fct()
+function my_function()
 {
     echo "This is my final stub return, receiving arguments: $*"
 }
 # it must be exported in the script to be accessible to its childs
-export -f my_test_fct
+export -f my_function
 
 setup() {
   load test_helper
@@ -14,7 +14,7 @@ setup() {
   _DATE_ARGS='-r 222'
   stub date \
       "${_DATE_ARGS} : echo 'I am stubbed!'" \
-      "${_DATE_ARGS} : my_test_fct \"\$@\""
+      "${_DATE_ARGS} : my_function \"\$@\""
 }
 
 teardown() {
