@@ -11,6 +11,7 @@
     "Jason Karns <jason@karns.name> (http://jason.karns.name/)"
   ],
   "devDependencies": {
+    "bats": "1",
     "fixpack": "^4.0.0"
   },
   "files": [
@@ -40,6 +41,6 @@
     "lint": "fixpack",
     "posttest": "npm run lint",
     "postversion": "git push --follow-tags",
-    "test": "echo todo"
+    "test": "bats ${CI:+--tap} test"
   }
 }
