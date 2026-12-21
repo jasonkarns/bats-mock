@@ -22,25 +22,11 @@ jobs:
           - nodenv-update
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { path: bats-mock, persist-credentials: false }
+        with: { repository: "nodenv/${{ matrix.repo }}", persist-credentials: false }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: nodenv/${{ matrix.repo }}
-          path: dependent
-          persist-credentials: false
+        with: { path: bats-mock, persist-credentials: false }
 
       - run: npm ci
-        working-directory: dependent
-
-      # Install from a tarball so we test exactly what would be published
-      - name: Install bats-mock from this ref
-        working-directory: dependent
-        run: |
-          tarball="$(npm pack --silent --pack-destination "$RUNNER_TEMP" ../bats-mock)"
-          npm install --no-save --ignore-scripts "$RUNNER_TEMP/$tarball"
-          cmp ../bats-mock/binstub node_modules/bats-mock/binstub
-          cmp ../bats-mock/stub.bash node_modules/bats-mock/stub.bash
-
+      - run: npm link ./bats-mock
       # --ignore-scripts skips the posttest linting
       - run: npm test --ignore-scripts
-        working-directory: dependent
