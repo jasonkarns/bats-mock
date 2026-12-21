@@ -4,7 +4,7 @@ Mocking/stubbing library for [BATS (Bash Automated Testing System)][bats-core]
 
 ## Installation
 
-### git
+### Git
 
 The recommended installation is with git-subtree.
 Assuming your project's bats tests are in `test/`:
@@ -22,7 +22,7 @@ git subtree add --prefix test/helpers/bats-mock https://github.com/jasonkarns/ba
 then in `test/test_helper.bash`:
 
 ```bats
-load helpers/bats-mock/stub
+load helpers/bats-mock/load
 ```
 
 ### npm
@@ -37,12 +37,12 @@ npm install --save-dev bats-mock
 then in `test/test_helper.bash`:
 
 ```bats
-load ../node_modules/bats-mock/stub
+load ../node_modules/bats-mock/load
 ```
 
 ## Usage
 
-After loading `bats-mock/stub` you have two new functions defined:
+After loading `bats-mock/load` you have two new functions defined:
 
 - `stub`: for creating new stubs,
   along with a plan with expected args and the results to return when called.
@@ -131,7 +131,7 @@ The `${program}-stub-[plan|run]` files are both in `${BATS_MOCK_TMPDIR}`.
 ### Caveat
 
 If you stub functions, make sure to unset them,
-or the stub script wan't be called,
+or the stub script won't be called,
 as the function will shadow the binstub script on the `PATH`.
 
 ### Advanced usage
