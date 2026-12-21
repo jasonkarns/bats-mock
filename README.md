@@ -113,6 +113,10 @@ Once the test case is done,
 you should call `unstub <program>` in order to clean up the temporary files,
 and make a final check that all the plans have been met for the stub.
 
+Each test keeps its stubs in its own `BATS_TEST_TMPDIR`.
+A stub created in `setup_file` lives outside any one test,
+so unstub it in `teardown_file`, not in a test.
+
 ## How it works
 
 Under the covers, `bats-mock` uses three scripts to manage the stubbed programs/functions.
