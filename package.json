@@ -11,6 +11,7 @@
     "Jason Karns <jason@karns.name> (http://jason.karns.name/)"
   ],
   "devDependencies": {
+    "bats": "1",
     "fixpack": "^4.0.0"
   },
   "files": [
@@ -37,9 +38,9 @@
     "url": "git+https://github.com/jasonkarns/bats-mock.git"
   },
   "scripts": {
-    "lint": "fixpack",
+    "lint": "git ls-files src test *.bash | xargs shellcheck && fixpack",
     "posttest": "npm run lint",
     "postversion": "git push --follow-tags",
-    "test": "echo todo"
+    "test": "bats ${CI:+--tap} test"
   }
 }
