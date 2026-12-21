@@ -134,6 +134,60 @@ If you stub functions, make sure to unset them,
 or the stub script won't be called,
 as the function will shadow the binstub script on the `PATH`.
 
+### Advanced usage
+
+#### Matching arguments
+
+Expected arguments are split into words using shell quoting rules,
+so quote an argument that contains spaces:
+
+```bats
+stub date "-d '2025-10-25 10:00:00 +0000' +%s : echo 1761386400"
+```
+
+Each word is matched against one argument,
+first as a glob pattern (`*`, `?`, `[...]`), then as literal text:
+
+```bats
+stub curl "-o * http://example.com/* : true"   # globs
+stub aws "--query Snapshots[*].StartTime : true"   # matches the literal text too
+```
+
+The expected arguments are evaluated when the stub is called,
+so `$var`, `$(command)` and backticks are expanded.
+Quote or escape them to match them literally.
+
+Arguments beyond the last expected one are ignored,
+and a plan line without expected arguments matches any call.
+
+#### Repeated calls
+
+Each plan line of `stub` matches exactly one call, in order.
+To allow calls in any order and any number of times, use `stub_repeated`:
+
+```bats
+stub_repeated uname '-s : echo Linux' '-m : echo x86_64'
+```
+
+Each call runs the first plan line that matches.
+A call that matches no line exits with status 127,
+and `unstub` fails if there were fewer calls than plan lines.
+
+#### Calling functions
+
+A plan's command runs in the stub's own process,
+so a function it calls must be exported with `export -f`.
+Pass `"$@"` to forward the arguments intact:
+
+```bats
+my_date() {
+  echo "called with: $*"
+}
+export -f my_date
+
+stub date '-r 222 : my_date "$@"'
+```
+
 ## Credits
 
 Extracted from the [ruby-build][] test suite.
