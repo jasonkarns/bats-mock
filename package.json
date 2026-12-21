@@ -38,7 +38,7 @@
     "url": "git+https://github.com/jasonkarns/bats-mock.git"
   },
   "scripts": {
-    "lint": "fixpack",
+    "lint": "git ls-files src test *.bash | xargs shellcheck && fixpack",
     "posttest": "npm run lint",
     "postversion": "git push --follow-tags",
     "test": "bats ${CI:+--tap} test"
