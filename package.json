@@ -14,8 +14,8 @@
     "fixpack": "^4.0.0"
   },
   "files": [
-    "src/binstub",
-    "src/stub.bash"
+    "load.bash",
+    "src"
   ],
   "homepage": "https://github.com/jasonkarns/bats-mock#readme",
   "keywords": [
@@ -28,7 +28,6 @@
     "unit"
   ],
   "license": "MIT",
-  "main": "src/stub.bash",
   "peerDependencies": {
     "bats": "^0.4.2 || ^1"
   },
