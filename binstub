@@ -78,6 +78,7 @@ for line in "${lines[@]}"; do
 
       case "$argument" in
         $pattern ) ;;
+        "$pattern" ) ;;
         * ) result=1 ;;
       esac
     done
