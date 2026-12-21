@@ -16,6 +16,7 @@ setup() {
 }
 
 @test "falls back to BATS_TMPDIR outside a test" {
+  # shellcheck disable=SC2016 # expanded by the inner shell
   run env -u BATS_TEST_TMPDIR BATS_TMPDIR=/fallback bash -c \
     'source "$1" && echo "$BATS_MOCK_BINDIR"' _ "$BATS_TEST_DIRNAME/../src/stub.bash"
 
