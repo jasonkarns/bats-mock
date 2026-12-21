@@ -28,5 +28,4 @@ jobs:
 
       - run: npm ci
       - run: npm link ./bats-mock
-      # --ignore-scripts skips the posttest linting
-      - run: npm test --ignore-scripts
+      - run: npm test --ignore-scripts # skip posttest linting
