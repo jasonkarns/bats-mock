@@ -1,13 +1,7 @@
 #!/usr/bin/env bats
 
-# this is the "code under test"
-# it would normally be in another file
-format_date() {
-  date -r 222
-}
-
 setup() {
-  load '../load'
+  load test_helper
 
   _DATE_ARGS='-r 222'
   stub date \

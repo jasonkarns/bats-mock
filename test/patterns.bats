@@ -1,6 +1,8 @@
 #!/usr/bin/env bats
 
-load '../load'
+setup() {
+  load test_helper
+}
 
 @test "matches a quoted argument containing spaces" {
   stub ssh "'a b' : echo matched"

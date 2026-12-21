@@ -1,11 +1,5 @@
 #!/usr/bin/env bats
 
-# this is the "code under test"
-# it would normally be in another file
-format_date() {
-  date -r 222
-}
-
 # this is a function used in stub return evaluation
 function my_test_fct()
 {
@@ -15,8 +9,7 @@ function my_test_fct()
 export -f my_test_fct
 
 setup() {
-  # Load library
-  load '../load'
+  load test_helper
 
   _DATE_ARGS='-r 222'
   stub date \
