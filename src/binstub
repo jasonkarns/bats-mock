@@ -14,7 +14,7 @@ _STUB_END="${PROGRAM}_STUB_END"
 _STUB_DEBUG="${PROGRAM}_STUB_DEBUG"
 
 if [ -n "${!_STUB_DEBUG}" ]; then
-  echo "$program" "$@" >&${!_STUB_DEBUG}
+  echo "$program" "$@" >&"${!_STUB_DEBUG}"
 fi
 
 [ -e "${!_STUB_PLAN}" ] || exit 1
@@ -24,9 +24,11 @@ fi
 # Initialize or load the stub run information.
 eval "${_STUB_INDEX}"=1
 eval "${_STUB_RESULT}"=0
+# shellcheck source=/dev/null # the run file is generated at runtime
 [ ! -e "${!_STUB_RUN}" ] || source "${!_STUB_RUN}"
 
 # Expose this for stub scripts.
+# shellcheck disable=SC2329 # called from plan commands
 inspect_args() {
   local arg
   local sep=''
@@ -46,7 +48,7 @@ inspect_args() {
 IFS=$'\n' read -d '' -r -a lines < "${!_STUB_PLAN}" || true
 index=0
 for line in "${lines[@]}"; do
-  index=$(($index + 1))
+  index=$((index + 1))
 
   if [[ -z "${!_STUB_END}" && -n "${!_STUB_NOINDEX}" || $index -eq "${!_STUB_INDEX}" ]]; then
     # We found the plan line we're interested in.
@@ -61,11 +63,12 @@ for line in "${lines[@]}"; do
       command="${command#* : }"
     fi
 
-    # Naively split patterns by whitespace for now.
+    # Split patterns as good as possible. Will fail
+    # for weird stuff like "`embedded command`"
     # In the future, use a sed script to split while
     # respecting quoting.
     set -f
-    patterns=($patterns)
+    eval "patterns=($patterns)"
     set +f
     arguments=("$@")
 
@@ -75,8 +78,10 @@ for line in "${lines[@]}"; do
       pattern="${patterns[$i]}"
       argument="${arguments[$i]}"
 
+      # shellcheck disable=SC2254 # match as a glob first
       case "$argument" in
         $pattern ) ;;
+        "$pattern" ) ;;
         * ) result=1 ;;
       esac
     done
