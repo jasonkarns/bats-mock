@@ -20,7 +20,6 @@ fi
 [ -e "${!_STUB_PLAN}" ] || exit 1
 [ -n "${!_STUB_RUN}" ] || eval "${_STUB_RUN}"="${BATS_MOCK_TMPDIR}/${program}-stub-run"
 
-
 # Initialize or load the stub run information.
 eval "${_STUB_INDEX}"=1
 eval "${_STUB_RESULT}"=0
@@ -45,7 +44,7 @@ inspect_args() {
 }
 
 # Loop over each line in the plan.
-IFS=$'\n' read -d '' -r -a lines < "${!_STUB_PLAN}" || true
+IFS=$'\n' read -d '' -r -a lines <"${!_STUB_PLAN}" || true
 index=0
 for line in "${lines[@]}"; do
   index=$((index + 1))
@@ -58,7 +57,7 @@ for line in "${lines[@]}"; do
     # Split the line into an array of arguments to
     # match and a command to run to produce output.
     command=" $line"
-    if [ "$command" != "${command/ : }" ]; then
+    if [ "$command" != "${command/ : /}" ]; then
       patterns="${command%% : *}"
       command="${command#* : }"
     fi
@@ -74,23 +73,23 @@ for line in "${lines[@]}"; do
 
     # Match the expected argument patterns to actual
     # arguments.
-    for (( i=0; i<${#patterns[@]}; i++ )); do
+    for ((i = 0; i < ${#patterns[@]}; i++)); do
       pattern="${patterns[$i]}"
       argument="${arguments[$i]}"
 
       # shellcheck disable=SC2254 # match as a glob first
       case "$argument" in
-        $pattern ) ;;
-        "$pattern" ) ;;
-        * ) result=1 ;;
+      $pattern) ;;
+      "$pattern") ;;
+      *) result=1 ;;
       esac
     done
 
     # If the arguments matched, evaluate the command
     # in a subshell. Otherwise, log the failure.
-    if [ $result -eq 0 ] ; then
+    if [ $result -eq 0 ]; then
       set +e
-      ( eval "$command" )
+      (eval "$command")
       status="$?"
       set -e
       [ -z "${!_STUB_NOINDEX}" ] || break
@@ -100,7 +99,6 @@ for line in "${lines[@]}"; do
   fi
 done
 
-
 if [ -n "${!_STUB_END}" ]; then
   # Clean up the run file.
   rm -f "${!_STUB_RUN}"
@@ -109,7 +107,7 @@ if [ -n "${!_STUB_END}" ]; then
   # If the number of lines in the plan is larger than
   # the requested index, we failed.
   if [ "$index" -ge "$stub_index_value" ]; then
-    echo "$program: expected $index invocations, got $((stub_index_value-1))" >&2
+    echo "$program: expected $index invocations, got $((stub_index_value - 1))" >&2
     eval "${_STUB_RESULT}"=1
   fi
 
@@ -124,9 +122,10 @@ else
   fi
 
   # Write out the run information.
-  { echo "${_STUB_INDEX}=$((${!_STUB_INDEX} + 1))"
+  {
+    echo "${_STUB_INDEX}=$((${!_STUB_INDEX} + 1))"
     echo "${_STUB_RESULT}=${!_STUB_RESULT}"
-  } > "${!_STUB_RUN}"
+  } >"${!_STUB_RUN}"
 
   exit "$status"
 
