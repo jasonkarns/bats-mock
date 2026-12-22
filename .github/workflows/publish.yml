@@ -1,0 +1,25 @@
+name: Publish
+on:
+  release: { types: [published] }
+permissions: {}
+
+jobs:
+  test:
+    uses: nodenv/.github/.github/workflows/test.yml@95a49f0677874768f04dd5b47a8f4ff643682ff8 # v8.1.0
+    with: { superlinter: false } # TODO renable superlinter
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+      security-events: write
+      statuses: write
+
+  publish:
+    needs: test
+    uses: nodenv/.github/.github/workflows/publish.yml@95a49f0677874768f04dd5b47a8f4ff643682ff8 # v8.1.0
+    permissions: { contents: write, id-token: write }
+    with:
+      homebrew: false
+      npm_scope: ""
+    secrets:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
