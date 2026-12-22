@@ -16,15 +16,24 @@ jobs:
       security-events: write
       statuses: write
 
+  # Same configuration as nodenv's shared super-lint job, which can't exclude
+  # files per repo, plus excluding the stub sources and tests.
   superlinter:
     runs-on: ubuntu-latest
     if: github.ref_name != github.event.repository.default_branch
-    permissions: { statuses: write }
+    permissions: { contents: read, packages: read, statuses: write }
     steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with: { egress-policy: audit }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { fetch-depth: 0 } # super-linter needs full git history
-      - uses: github/super-linter/slim@b807e99ddd37e444d189cfd2c2ca1274d8ae8ef1 # v7
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854 # v9.0.0
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BASH_EXEC_IGNORE_LIBRARIES: true
-          FILTER_REGEX_EXCLUDE: ".*stub.*"
+          GITHUB_TOKEN: ${{ github.token }}
+          BASH_EXEC_IGNORE_LIBRARIES: true # superlinter bug
+          FILTER_REGEX_EXCLUDE: node_modules|.*stub.*
+          VALIDATE_BIOME_FORMAT: false # conflicts with prettier
+          VALIDATE_BIOME_LINT: false # conflicts with prettier
+          VALIDATE_GIT_COMMITLINT: false # commitlint is bad
+          VALIDATE_JSCPD: false # too prone to false-positives
+          VALIDATE_SPELL_CODESPELL: false # too many false-positives
