@@ -8,23 +8,9 @@ permissions: { contents: read }
 jobs:
   test:
     uses: nodenv/.github/.github/workflows/test.yml@v7
-    with: { superlinter: false } # TODO renable superlinter
     permissions:
       contents: read
       packages: read
       id-token: write
       security-events: write
       statuses: write
-
-  superlinter:
-    runs-on: ubuntu-latest
-    if: github.ref_name != github.event.repository.default_branch
-    permissions: { statuses: write }
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { fetch-depth: 0 } # super-linter needs full git history
-      - uses: super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854 # v9.0.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BASH_EXEC_IGNORE_LIBRARIES: true
-          FILTER_REGEX_EXCLUDE: ".*stub.*"
