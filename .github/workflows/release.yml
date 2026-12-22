@@ -5,12 +5,11 @@ permissions: {}
 
 jobs:
   release:
-    uses: nodenv/.github/.github/workflows/release.yml@v7
+    uses: nodenv/.github/.github/workflows/release.yml@8fb314ac34fb898b6c9514b898205fd2e5c4c5aa # v7.4.0
     permissions: { contents: write, id-token: write }
     with:
       homebrew: false
       npm_scope: ""
   sync:
-    uses: nodenv/.github/.github/workflows/sync-major-version.yml@v7
+    uses: nodenv/.github/.github/workflows/sync-major-version.yml@8fb314ac34fb898b6c9514b898205fd2e5c4c5aa # v7.4.0
     permissions: { contents: write }
-    secrets: inherit
