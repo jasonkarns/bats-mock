@@ -46,7 +46,7 @@ unstub() {
 
   local debug_var="${prefix}_STUB_DEBUG"
   if [ $STATUS -ne 0 ] && [ -z "${!debug_var}" ] && [ -n "$stub_was_invoked" ]; then
-    echo "unstub $program: re-run test with ${debug_var}=3 to log \`$program' invocations" >&2
+    echo "unstub $program: re-run test with ${debug_var}=3 to log '$program' invocations" >&2
   fi
 
   rm -f "$path"
