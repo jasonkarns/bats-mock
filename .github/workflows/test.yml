@@ -7,7 +7,7 @@ permissions: { contents: read }
 
 jobs:
   test:
-    uses: nodenv/.github/.github/workflows/test.yml@8fb314ac34fb898b6c9514b898205fd2e5c4c5aa # v7.4.0
+    uses: nodenv/.github/.github/workflows/test.yml@95a49f0677874768f04dd5b47a8f4ff643682ff8 # v8.1.0
     with: { superlinter: false } # TODO renable superlinter
     permissions:
       contents: read
